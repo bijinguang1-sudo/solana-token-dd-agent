@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Token Due-Diligence Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">◈</div>
+    <div>
+      <h1>Solana Token Due-Diligence Agent</h1>
+      <p class="sub">Paste a mint or symbol — get a sourced risk memo in seconds.</p>
+    </div>
+  </div>
+  <div id="mode-badge" class="badge">…</div>
+</header>
+
+<div id="sample-banner" class="banner hidden">
+  SAMPLE DATA — running in fixture mode without a CoinGecko API key. Figures are illustrative samples; add a key for live data.
+</div>
+
+<section class="search-card">
+  <form id="search-form">
+    <input id="token-input" type="text" placeholder="Solana mint address, CoinGecko id, or symbol (e.g. BONK)" autocomplete="off">
+    <button type="submit" id="run-btn">Run due diligence</button>
+  </form>
+  <div class="chips">
+    <span>Try:</span>
+    <button class="chip" data-token="BONK">BONK</button>
+    <button class="chip" data-token="JUP">JUP</button>
+    <button class="chip" data-token="WIF">WIF</button>
+  </div>
+  <div id="status" class="status"></div>
+</section>
+
+<main id="report" class="hidden">
+  <section class="card verdict-card">
+    <div class="verdict-left">
+      <div class="token-name" id="v-name"></div>
+      <div class="token-mint" id="v-mint"></div>
+      <ul id="v-reasons"></ul>
+    </div>
+    <div class="verdict-right">
+      <div class="score-ring"><span id="v-score"></span><small>/100 risk</small></div>
+      <div class="band" id="v-band"></div>
+      <div class="meter"><div id="v-meter-fill"></div></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Snapshot <span class="src" id="snap-src"></span></h2>
+      <dl id="snapshot"></dl>
+    </div>
+    <div class="card">
+      <h2>Market behaviour · 30d <span class="src" id="mkt-src"></span></h2>
+      <svg id="spark" viewBox="0 0 560 150" preserveAspectRatio="none"></svg>
+      <dl id="market-stats"></dl>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Liquidity &amp; pools <span class="src" id="liq-src"></span></h2>
+      <dl id="liquidity"></dl>
+      <table id="pools-table"></table>
+    </div>
+    <div class="card">
+      <h2>Holder concentration <span class="src" id="hold-src"></span></h2>
+      <dl id="holders"></dl>
+      <table id="holders-table"></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Security flags <span class="src" id="sec-src"></span></h2>
+    <div id="flags"></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Risk rubric</h2>
+      <table id="rubric-table"></table>
+    </div>
+    <div class="card">
+      <h2>Solana-ecosystem comparables <span class="src" id="comp-src"></span></h2>
+      <table id="comp-table"></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Sources — every figure traces to one of these</h2>
+    <ol id="sources"></ol>
+    <p class="disclaimer" id="disclaimer"></p>
+    <p class="actions">
+      <a id="md-link" href="#" target="_blank" rel="noopener">Download memo as Markdown</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <span>Data by <strong>CoinGecko</strong> · Onchain checks via Solana RPC · Research tool, not financial advice</span>
+</footer>
+
+<div id="caption" class="caption hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
